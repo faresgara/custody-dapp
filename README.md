@@ -58,9 +58,14 @@ npm run slither        # static analysis
 ### Local deployment
 
 ```bash
-npm run node           # terminal 1: local chain with funded accounts
-npm run deploy:local   # terminal 2
+npm run node           # terminal 1: local chain with funded accounts (keep it open)
+npm run deploy:local   # terminal 2: deploy (account #0 becomes admin)
+npm run seed:local     # terminal 2: grant roles to accounts #1 (investigator), #2 (analyst), #3 (judge)
 ```
+
+Then add the network to MetaMask (RPC `http://127.0.0.1:8545`, chain ID `31337`, symbol `ETH`) and
+import Hardhat test accounts #0 to #3. Their private keys are printed by `npm run node`; they are
+public, so use them **only** on the local network.
 
 ### Sepolia deployment
 
@@ -71,6 +76,7 @@ npx hardhat keystore set SEPOLIA_RPC_URL
 npx hardhat keystore set SEPOLIA_PRIVATE_KEY
 npx hardhat keystore set ETHERSCAN_API_KEY
 npm run deploy:sepolia
+npm run seed:sepolia   # grants roles to the addresses in scripts/demo-accounts.json
 ```
 
 ## Security notes

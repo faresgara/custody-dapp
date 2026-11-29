@@ -1,0 +1,9 @@
+{
+  "_comment": "Public addresses of the demo actors (safe to commit: addresses are public, private keys are NOT here). The admin is the account that deploys the contract. On the local Hardhat network, the seed script uses the built-in test accounts #1, #2 and #3 instead.",
+  "sepolia": {
+    "admin": "0x58dA41E6359b83F066232a42089720a95a5E4014",
+    "investigator": "0x74d0c2d57D667E082c36D900b5923bcd97ac7CEc",
+    "analyst": "0x257b4a1e9B8F46089DE6a67482EeeBfAeaF4ab98",
+    "judge": "0x026A6e3a706ADcCf8fC5c3F55dFCB81893e848eA"
+  }
+}
