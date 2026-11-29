@@ -67,6 +67,28 @@ Then add the network to MetaMask (RPC `http://127.0.0.1:8545`, chain ID `31337`,
 import Hardhat test accounts #0 to #3. Their private keys are printed by `npm run node`; they are
 public, so use them **only** on the local network.
 
+### Front-end (React + Vite + ethers.js v6)
+
+```bash
+cd frontend && npm install && cd ..   # once
+npm run app                            # http://localhost:5173 (syncs ABI + address first)
+```
+
+| Page | Who | Feature |
+|---|---|---|
+| Home | everyone | connect MetaMask, network check and switch, roles (FR-01) |
+| Verify | everyone, **no wallet** | file hashed locally, green *Match* / red *Tampered* (FR-10) |
+| Cases | roles | list cases, open a case (FR-03), close a case (FR-13) |
+| Register evidence | investigator | SHA-256 in the browser, duplicate check, register (FR-04, FR-05) |
+| Evidence detail | everyone | record, custody timeline from events (FR-11), actions by role (FR-06 to FR-09, FR-12) |
+| Inbox | roles | transfers addressed to me, accept (FR-14) |
+| Admin | admin | grant / revoke roles (FR-02), pause / unpause (FR-15) |
+| Report | everyone | printable custody report of a case (FR-16) |
+
+The contract ABI and deployed addresses are copied automatically from `artifacts/` and
+`ignition/deployments/` by `frontend/scripts/sync-contract.mjs`. To target Sepolia, create
+`frontend/.env.local` with `VITE_NETWORK=sepolia` (see `frontend/.env.example`).
+
 ### Sepolia deployment
 
 Secrets are stored in the encrypted Hardhat keystore — never in the code or in a committed file:
