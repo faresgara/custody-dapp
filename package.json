@@ -14,6 +14,8 @@
     "test:sol": "hardhat test solidity",
     "test:ts": "hardhat test mocha",
     "coverage": "hardhat test --coverage",
+    "gas": "hardhat test mocha --gas-stats",
+    "typecheck": "tsc --noEmit",
     "node": "hardhat node",
     "deploy:local": "hardhat ignition deploy ignition/modules/EvidenceCustody.ts --network localhost",
     "deploy:sepolia": "hardhat ignition deploy ignition/modules/EvidenceCustody.ts --network sepolia --verify",
