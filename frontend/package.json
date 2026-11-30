@@ -7,7 +7,9 @@
   "scripts": {
     "sync": "node scripts/sync-contract.mjs",
     "dev": "npm run sync && vite",
+    "dev:sepolia": "npm run sync && vite --mode sepolia",
     "build": "npm run sync && tsc --noEmit && vite build",
+    "build:sepolia": "npm run sync && tsc --noEmit && vite build --mode sepolia",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
   },

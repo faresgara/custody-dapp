@@ -28,7 +28,8 @@ const NETWORKS: Record<NetworkKey, NetworkConfig> = {
   },
 };
 
-const selected = (import.meta.env.VITE_NETWORK || "localhost") as NetworkKey;
+// Target network: VITE_NETWORK if set, otherwise the Vite mode (`vite --mode sepolia`), otherwise local.
+const selected = (import.meta.env.VITE_NETWORK || (import.meta.env.MODE === "sepolia" ? "sepolia" : "localhost")) as NetworkKey;
 if (!NETWORKS[selected]) throw new Error(`Unknown VITE_NETWORK "${selected}" (use "localhost" or "sepolia")`);
 
 /** The network this build of the app targets. */
